@@ -578,7 +578,7 @@ input,
 
 .journey-svg .line-gold {
   stroke: var(--accent);
-  stroke-width: 3.5;
+  stroke-width: 4;
 }
 
 .journey-svg .tassel {
@@ -600,7 +600,7 @@ input,
   font-family: var(--font-body);
   font-weight: 700;
   fill: var(--ink-soft);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
 }
 
 /* JS işləyənədək animasiyaya hazırlıq vəziyyətləri
@@ -631,7 +631,7 @@ input,
   }
 
   .journey-svg .line-gold {
-    stroke-width: 5;
+    stroke-width: 5.5;
   }
 
   .journey-svg .star-ray {
