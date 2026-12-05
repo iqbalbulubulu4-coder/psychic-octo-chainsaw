@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">Əsas məzmuna keç</a>
@@ -139,19 +139,20 @@
       </div>
     </section>
 
-    <!-- HƏYAT YOLU — SCROLL İLƏ İDARƏ OLUNAN XƏTT ANİMASİYASI -->
-    <section class="section journey-section" id="dersler">
+    <!-- TƏHSİL DÜNYASI — KİTAB 2D ANİMASİYASI (avtomatik oynayır, sonda replay) -->
+    <section class="section book-section" id="dersler">
       <div class="section-anchor" id="tedbirler" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Həyat yolumuz</p>
-          <h2 class="section-title">Uşaqlıqdan məzunluğa qədər</h2>
-          <p class="section-lead">Səhifəni aşağı sürüşdürün — qızıl xətt boyunca bir şagirdin körpəlikdən məzunluğa qədər böyüməsini izləyin.</p>
+          <p class="eyebrow">TƏHSİL DÜNYASI</p>
+          <h2 class="section-title">Kitabın içindən açılan təhsil dünyası</h2>
         </div>
-      </div>
-      <div class="journey" id="journey">
-        <div class="journey-scene">
-          <svg class="journey-svg" id="journeySvg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Körpəlikdən məzunluğa qədər qızıl xətt üzərində çəkilmiş həyat yolu animasiyası"></svg>
+        <div class="book-stage" id="bookStage" data-reveal>
+          <svg class="book-svg" id="bookSvg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kitabın açılması ilə başlayan 2D animasiya: səhifədə təhsil elementləri çəkilir, sinif otağına, məktəb binasına və diplom kompozisiyasına keçir"></svg>
+          <button class="book-replay" id="bookReplay" type="button" aria-label="Animasiyanı yenidən oynat">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.3 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5.5 3.5 L5.7 9.2 L11.4 8.6 Z" fill="currentColor"/></svg>
+            <span>Yenidən</span>
+          </button>
         </div>
       </div>
     </section>
@@ -414,9 +415,8 @@
   </div>
 
   <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="script.js?v=3"></script>
-  <script src="journey.js?v=2"></script>
+  <script src="book.js?v=1"></script>
   <noscript>
     <style>
       [data-reveal], [data-enter] { opacity: 1 !important; transform: none !important; }

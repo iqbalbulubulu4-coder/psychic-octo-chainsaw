@@ -533,9 +533,9 @@ input,
   color: var(--ink-soft);
 }
 
-/* ---------- Həyat yolu (scroll animasiyası) ---------- */
+/* ---------- Təhsil dünyası (kitab animasiyası) ---------- */
 
-.journey-section {
+.book-section {
   position: relative;
 }
 
@@ -549,94 +549,109 @@ input,
   scroll-margin-top: calc(var(--header-h) + 8px);
 }
 
-.journey {
+.book-stage {
   position: relative;
-}
-
-.journey-scene {
-  height: 100vh;
-  height: 100svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin-top: clamp(28px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
+  aspect-ratio: 16 / 9;
 }
 
-.journey-svg {
+.book-svg {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
 }
 
-.journey-svg .ln {
+/* Yunus (replay) — animasiya bitdikdən sonra görünür */
+.book-replay {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: rgba(250, 247, 242, 0.92);
+  color: var(--accent-dark);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease), visibility 0.5s, background 0.2s;
+  z-index: 2;
+}
+
+.book-replay.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.book-replay:hover {
+  background: var(--accent-soft);
+}
+
+.book-replay:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Xətt sinifləri */
+.book-svg .ln {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 3;
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.journey-svg .line-gold {
+.book-svg .ln-gold {
   stroke: var(--accent);
-  stroke-width: 4;
+  stroke-width: 3;
 }
 
-.journey-svg .tassel {
-  stroke: var(--accent-dark);
+.book-svg .ln-chalk {
+  stroke: #faf7f2;
+  stroke-width: 2.6;
 }
 
-.journey-svg .star-ray {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2.5;
-}
-
-.journey-svg .dot {
-  fill: var(--accent);
-  stroke: none;
-}
-
-.stage-label {
-  font-family: var(--font-body);
-  font-weight: 700;
-  fill: var(--ink-soft);
-  letter-spacing: 0.1em;
-}
-
-/* JS işləyənədək animasiyaya hazırlıq vəziyyətləri
-   (opacity = gizli xətlərin round-cap nöqtələrinin qarşısı) */
-.js .journey-svg .ln {
+/* JS olmadıqda / hazırlıq vəziyyətləri */
+.js .book-svg .draw {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
   opacity: 0;
 }
 
-.js .journey-svg .stage-label,
-.js .journey-svg .star,
-.js .journey-svg .ms-dot {
+.js .book-svg .pop {
   opacity: 0;
-}
-
-.journey-svg .arm-raise {
-  opacity: 0;
-}
-
-.journey-svg .cap {
-  will-change: transform;
 }
 
 @media (max-width: 760px) {
-  .journey-svg .ln {
-    stroke-width: 4.4;
+  .book-svg .ln {
+    stroke-width: 3.2;
   }
 
-  .journey-svg .line-gold {
-    stroke-width: 5.5;
+  .book-svg .ln-gold {
+    stroke-width: 4;
   }
 
-  .journey-svg .star-ray {
+  .book-svg .ln-chalk {
     stroke-width: 3.4;
   }
+}
+
+.book-replay svg {
+  flex: none;
 }
 
 /* ---------- Results / gallery ---------- */
