@@ -111,25 +111,6 @@
     });
   }
 
-  /* ---------- Timeline xətti ---------- */
-  var timeline = document.getElementById("timeline");
-  if (timeline && "IntersectionObserver" in window) {
-    var timelineObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            timeline.classList.add("in-view");
-            timelineObserver.disconnect();
-          }
-        });
-      },
-      { threshold: 0.25 }
-    );
-    timelineObserver.observe(timeline);
-  } else if (timeline) {
-    timeline.classList.add("in-view");
-  }
-
   /* ---------- Hero video: dayandır/oynat ---------- */
   var heroVideo = document.getElementById("heroVideo");
   var heroToggle = document.getElementById("heroMediaToggle");
