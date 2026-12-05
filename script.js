@@ -70,14 +70,21 @@
   });
 
   if ("IntersectionObserver" in window && sectionIds.length) {
+    var visibleSections = new Set();
     var sectionObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            navLinks.forEach(function (link) {
-              link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
-            });
-          }
+          if (entry.isIntersecting) visibleSections.add(entry.target.id);
+          else visibleSections.delete(entry.target.id);
+        });
+        /* Sənəd ardıcıllığına görə ən son görünən bölmə aktiv olsun
+           (journey bölməsində daxili #tedbirler lövhəsi doğru keçidi verir) */
+        var activeId = null;
+        sectionIds.forEach(function (id) {
+          if (visibleSections.has(id)) activeId = id;
+        });
+        navLinks.forEach(function (link) {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + activeId);
         });
       },
       { rootMargin: "-40% 0px -55% 0px" }

@@ -533,21 +533,110 @@ input,
   color: var(--ink-soft);
 }
 
-/* ---------- Videos ---------- */
+/* ---------- Həyat yolu (scroll animasiyası) ---------- */
 
-.video-frame {
-  width: min(100%, 360px);
-  margin-inline: auto;
+.journey-section {
+  position: relative;
 }
 
-.video-frame video {
-  display: block;
+.section-anchor {
+  position: absolute;
+  top: 55%;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  scroll-margin-top: calc(var(--header-h) + 8px);
+}
+
+.journey {
+  position: relative;
+}
+
+.journey-scene {
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.journey-svg {
   width: 100%;
-  height: auto;
-  aspect-ratio: 9 / 16;
-  object-fit: contain;
-  background: transparent;
-  border-radius: var(--radius-lg);
+  height: 100%;
+  display: block;
+}
+
+.journey-svg .ln {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.journey-svg .line-gold {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+}
+
+.journey-svg .tassel {
+  stroke: var(--accent-dark);
+}
+
+.journey-svg .star-ray {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.journey-svg .dot {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.stage-label {
+  font-family: var(--font-body);
+  font-weight: 700;
+  fill: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+
+/* JS işləyənədək animasiyaya hazırlıq vəziyyətləri
+   (opacity = gizli xətlərin round-cap nöqtələrinin qarşısı) */
+.js .journey-svg .ln {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+
+.js .journey-svg .stage-label,
+.js .journey-svg .star,
+.js .journey-svg .ms-dot {
+  opacity: 0;
+}
+
+.journey-svg .arm-raise {
+  opacity: 0;
+}
+
+.journey-svg .cap {
+  will-change: transform;
+}
+
+@media (max-width: 760px) {
+  .journey-svg .ln {
+    stroke-width: 4.4;
+  }
+
+  .journey-svg .line-gold {
+    stroke-width: 5;
+  }
+
+  .journey-svg .star-ray {
+    stroke-width: 3.4;
+  }
 }
 
 /* ---------- Results / gallery ---------- */
@@ -1246,10 +1335,6 @@ input,
 
   .header-inner {
     width: calc(100% - 36px);
-  }
-
-  .video-frame {
-    width: 100%;
   }
 
   .about-grid {
