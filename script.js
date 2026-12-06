@@ -462,6 +462,83 @@
     });
   }
 
+  /* ---------- Son xəbərlər: ikinci xəbər (Polis Akademiyası) — müstəqil pəncərə ---------- */
+  var newsCard2 = document.getElementById("newsCard2");
+  var newsModal2 = document.getElementById("newsModal2");
+  var newsModalImg2 = document.getElementById("newsModalImg2");
+  var newsModalCounter2 = document.getElementById("newsModalCounter2");
+  var newsModalClose2 = document.getElementById("newsModalClose2");
+  var newsModalPrev2 = document.getElementById("newsModalPrev2");
+  var newsModalNext2 = document.getElementById("newsModalNext2");
+  var news2Images = [];
+  var news2Index = 0;
+  var news2LastFocused = null;
+
+  function showNews2Image(index) {
+    var total = news2Images.length;
+    if (!total) return;
+    news2Index = (index + total) % total;
+    newsModalImg2.src = news2Images[news2Index];
+    if (newsModalCounter2) {
+      newsModalCounter2.textContent = String(news2Index + 1) + " / " + String(total);
+    }
+  }
+
+  function openNews2() {
+    if (!newsModal2 || !newsCard2) return;
+    var raw = newsCard2.getAttribute("data-images");
+    try {
+      news2Images = raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      news2Images = [];
+    }
+    if (!news2Images.length) return;
+    news2LastFocused = document.activeElement;
+    showNews2Image(0);
+    newsModal2.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (newsModalClose2) newsModalClose2.focus();
+  }
+
+  function closeNews2() {
+    if (!newsModal2 || newsModal2.hidden) return;
+    newsModal2.hidden = true;
+    document.body.style.overflow = "";
+    if (news2LastFocused && typeof news2LastFocused.focus === "function") {
+      news2LastFocused.focus();
+    }
+  }
+
+  if (newsCard2 && newsModal2) {
+    newsCard2.addEventListener("click", openNews2);
+    newsCard2.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openNews2();
+      }
+    });
+    if (newsModalClose2) newsModalClose2.addEventListener("click", closeNews2);
+    if (newsModalPrev2) {
+      newsModalPrev2.addEventListener("click", function () {
+        showNews2Image(news2Index - 1);
+      });
+    }
+    if (newsModalNext2) {
+      newsModalNext2.addEventListener("click", function () {
+        showNews2Image(news2Index + 1);
+      });
+    }
+    newsModal2.addEventListener("click", function (event) {
+      if (event.target === newsModal2) closeNews2(); // yalnız fona klik bağlayır
+    });
+    document.addEventListener("keydown", function (event) {
+      if (newsModal2.hidden) return;
+      if (event.key === "Escape") closeNews2();
+      else if (event.key === "ArrowLeft") showNews2Image(news2Index - 1);
+      else if (event.key === "ArrowRight") showNews2Image(news2Index + 1);
+    });
+  }
+
   /* ---------- Sınaq müraciət forması → WhatsApp ---------- */
   var formToggle = document.getElementById("examFormToggle");
   var examForm = document.getElementById("examForm");
