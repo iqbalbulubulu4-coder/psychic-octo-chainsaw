@@ -800,24 +800,91 @@ input,
 
 /* ---------- Son xəbərlər: xəbər kartı + xəbər pəncərəsi ---------- */
 
-/* Xəbər siyahısı — kartlar yan-yana sətirlərdə yerləşir;
-   sətir dolunca (və ya en çatmayanda) kartlar növbəti sətrə keçir.
-   Hər sətirdəki kartlar bərabər enli, bərabər boşluqla (gap20) */
+/* Xəbər lenti — bütün kartlar üfüqi cərgədə yan-yana;
+   lent sürüşdürülür (oxlar + siçan çəkməsi + barmaq/trackpad).
+   Kartlar kompakt, bərabər ölçüdə, səliqəli gap20 */
+.news-rail {
+  position: relative;
+}
+
 .news-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 2px 16px;
+  margin: -8px -2px -16px;
+  cursor: grab;
+}
+
+.news-list::-webkit-scrollbar {
+  display: none;
+}
+
+.news-list.dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.news-list.dragging * {
+  cursor: grabbing !important;
+}
+
+/* Lent oxları — yalnız lent sürüşdürüləndə görünür (JS idarə edir) */
+.news-rail-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), opacity 0.2s;
+}
+
+.news-rail-btn:hover {
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: var(--shadow-lg, var(--shadow-md));
+}
+
+.news-rail-btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.news-rail-btn[hidden] {
+  display: none;
+}
+
+.news-rail-prev {
+  left: -14px;
+}
+
+.news-rail-next {
+  right: -14px;
 }
 
 /* Kompakt xəbər kartı — qalereya kartları ilə eyni çərçivə üslubu
-   (18px radius,1px haşiyə, kölgə) + şəkil təbii nisbətində, başlıq altında */
+   (18px radius,1px haşiyə, kölgə); lentdə bərabər en, bərabər hündürlük */
 .news-card {
   display: block;
-  width: 100%;
-  flex: 1 1 340px;
+  flex: 0 0 min(360px, 82%);
   min-width: 0;
   margin: 0;
   padding: 0;
+  scroll-snap-align: start;
   text-align: left;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -838,12 +905,17 @@ input,
   outline-offset: 2px;
 }
 
+/* Şəkil sabit qutuda — kəsmə yoxdur (object-fit: contain,
+   boşluqlar saytın qalereya fonu ilə eynidir); bütün kartlarda eyni ölçü */
 .news-card-img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 230px;
   object-fit: contain;
+  object-position: center;
   background: #f7f3ea;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .news-card-title {
@@ -1003,6 +1075,19 @@ input,
 @media (max-width: 640px) {
   .news-card {
     max-width: 100%;
+  }
+
+  .news-rail-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .news-rail-prev {
+    left: -4px;
+  }
+
+  .news-rail-next {
+    right: -4px;
   }
 
   .news-modal {

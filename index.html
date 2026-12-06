@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <a class="skip-link" href="#main">Əsas məzmuna keç</a>
@@ -305,7 +305,8 @@
           <p class="eyebrow">Xəbərlər</p>
           <h2 class="section-title">Son xəbərlər</h2>
         </div>
-        <div class="news-list">
+        <div class="news-rail">
+        <div class="news-list" id="newsRail">
         <article class="news-card" id="newsCard" role="button" tabindex="0"
           aria-label="Şagird və müəllimlər üçün beynəlxalq oftalmoloji müayinələr təşkil olunub — ətraflı oxumaq üçün klikləyin"
           data-images='["https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/bat.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/batt.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/baatt.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/batman.jpg"]' data-reveal>
@@ -318,6 +319,19 @@
           <img class="news-card-img" src="https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/polo.jpg" alt="" width="600" height="800" loading="lazy" decoding="async">
           <h3 class="news-card-title">Polis Akademiyasına qəbul qaydaları ilə bağlı şagirdlərlə maarifləndirici görüş keçirilib</h3>
         </article>
+        <article class="news-card" id="newsCard3" role="button" tabindex="0"
+          aria-label="Mübariz İbrahimov adına Təhsil Kompleksində Xaqani Şirvaninin 900 illik yubileyi qeyd olunub — ətraflı oxumaq üçün klikləyin"
+          data-images='["https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/1.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/2.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/3.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/4.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/5.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/6.jpg"]' data-reveal>
+          <img class="news-card-img" src="https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/1.jpg" alt="" width="600" height="800" loading="lazy" decoding="async">
+          <h3 class="news-card-title">Mübariz İbrahimov adına Təhsil Kompleksində Xaqani Şirvaninin 900 illik yubileyi qeyd olunub</h3>
+        </article>
+        </div>
+          <button class="news-rail-btn news-rail-prev" id="newsRailPrev" type="button" aria-label="Əvvəlki xəbərlər" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="news-rail-btn news-rail-next" id="newsRailNext" type="button" aria-label="Növbəti xəbərlər" hidden>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -504,8 +518,38 @@
     </div>
   </div>
 
+  <!-- XƏBƏR PƏNCƏRƏSİ 3 (Son xəbərlər — Xaqani Şirvani900 illik yubileyi,6 şəkil + tam mətn) -->
+  <div class="news-modal" id="newsModal3" hidden role="dialog" aria-modal="true" aria-labelledby="newsModalTitle3">
+    <div class="news-modal-panel">
+      <button class="news-modal-close" id="newsModalClose3" type="button" aria-label="Xəbər pəncərəsini bağla">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="news-modal-media">
+        <img class="news-modal-img" id="newsModalImg3" src="" alt="">
+        <button class="news-modal-nav news-modal-prev" id="newsModalPrev3" type="button" aria-label="Əvvəlki şəkil">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="news-modal-nav news-modal-next" id="newsModalNext3" type="button" aria-label="Növbəti şəkil">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <span class="news-modal-counter" id="newsModalCounter3" aria-live="polite"></span>
+      </div>
+      <div class="news-modal-content">
+        <h3 class="news-modal-title" id="newsModalTitle3">Mübariz İbrahimov adına Təhsil Kompleksində Xaqani Şirvaninin 900 illik yubileyi qeyd olunub</h3>
+        <div class="news-modal-text">
+          <p>📚 Mübariz İbrahimov adına Təhsil Kompleksində Xaqani Şirvaninin 900 illik yubileyi qeyd olunub</p>
+          <p>Mübariz İbrahimov adına Təhsil Kompleksində Azərbaycan dili və ədəbiyyat kafedrasının təşkilatçılığı ilə Xaqani Şirvaninin 900 illik yubileyinə həsr olunmuş “Sözün ölməzliyi” adlı ədəbi-bədii gecə keçirilib.</p>
+          <p>🎙️ Tədbirdə çıxış edən Təhsil Kompleksinin icraçı direktoru Aqşin Bağırov Xaqani Şirvaninin Azərbaycan ədəbiyyatındakı yerindən danışıb, şagirdlərin klassik poeziyamızla yaxından tanış olmasının əhəmiyyətini vurğulayıb.</p>
+          <p>Azərbaycan dili və ədəbiyyat kafedrasının müdiri Rövşən müəllim çıxışında şairin həyat və yaradıcılığından bəhs edib, şagirdlərə XII əsrin ədəbi mühiti haqqında məlumat verib.</p>
+          <p>🎁 Daha sonra kompleksin Azərbaycan dili və ədəbiyyat müəllimi Nəsimi Əliyev şagirdlərlə Xaqani Şirvaninin həyat və yaradıcılığına dair sual-cavab aparıb. Sual-cavabın qaliblərinə icraçı direktor Aqşin Bağırov tərəfindən hədiyyələr təqdim olunub. Ardınca Azərbaycan dili və ədəbiyyat müəllimi Xaqani Şirməmmədov səhnədə şeir səsləndirib.</p>
+          <p>🎭 Tədbirin bədii hissəsində şagirdlər Xaqaninin şeirlərindən parçalar səsləndiriblər. Seçilmiş misralarda şairin sözün qüdrətinə inamı və ədalətə çağırışı ifadə olunub. Şagirdlər musiqi nömrəsi də təqdim ediblər. Bədii proqram Xaqani Şirvani ilə Nizami Gəncəvinin xəyali görüşünü canlandıran səhnəciklə yekunlaşıb.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="vendor/gsap.min.js"></script>
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
   <script src="book.js?v=1"></script>
   <noscript>
     <style>

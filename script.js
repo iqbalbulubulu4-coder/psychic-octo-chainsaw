@@ -539,6 +539,164 @@
     });
   }
 
+  /* ---------- Son xəbərlər: üçüncü xəbər (Xaqani Şirvani900 illik yubileyi) ---------- */
+  var newsCard3 = document.getElementById("newsCard3");
+  var newsModal3 = document.getElementById("newsModal3");
+  var newsModalImg3 = document.getElementById("newsModalImg3");
+  var newsModalCounter3 = document.getElementById("newsModalCounter3");
+  var newsModalClose3 = document.getElementById("newsModalClose3");
+  var newsModalPrev3 = document.getElementById("newsModalPrev3");
+  var newsModalNext3 = document.getElementById("newsModalNext3");
+  var news3Images = [];
+  var news3Index = 0;
+  var news3LastFocused = null;
+
+  function showNews3Image(index) {
+    var total = news3Images.length;
+    if (!total) return;
+    news3Index = (index + total) % total;
+    newsModalImg3.src = news3Images[news3Index];
+    if (newsModalCounter3) {
+      newsModalCounter3.textContent = String(news3Index + 1) + " / " + String(total);
+    }
+  }
+
+  function openNews3() {
+    if (!newsModal3 || !newsCard3) return;
+    var raw = newsCard3.getAttribute("data-images");
+    try {
+      news3Images = raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      news3Images = [];
+    }
+    if (!news3Images.length) return;
+    news3LastFocused = document.activeElement;
+    showNews3Image(0);
+    newsModal3.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (newsModalClose3) newsModalClose3.focus();
+  }
+
+  function closeNews3() {
+    if (!newsModal3 || newsModal3.hidden) return;
+    newsModal3.hidden = true;
+    document.body.style.overflow = "";
+    if (news3LastFocused && typeof news3LastFocused.focus === "function") {
+      news3LastFocused.focus();
+    }
+  }
+
+  if (newsCard3 && newsModal3) {
+    newsCard3.addEventListener("click", openNews3);
+    newsCard3.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openNews3();
+      }
+    });
+    if (newsModalClose3) newsModalClose3.addEventListener("click", closeNews3);
+    if (newsModalPrev3) {
+      newsModalPrev3.addEventListener("click", function () {
+        showNews3Image(news3Index - 1);
+      });
+    }
+    if (newsModalNext3) {
+      newsModalNext3.addEventListener("click", function () {
+        showNews3Image(news3Index + 1);
+      });
+    }
+    newsModal3.addEventListener("click", function (event) {
+      if (event.target === newsModal3) closeNews3(); // yalnız fona klik bağlayır
+    });
+    document.addEventListener("keydown", function (event) {
+      if (newsModal3.hidden) return;
+      if (event.key === "Escape") closeNews3();
+      else if (event.key === "ArrowLeft") showNews3Image(news3Index - 1);
+      else if (event.key === "ArrowRight") showNews3Image(news3Index + 1);
+    });
+  }
+
+  /* ---------- Son xəbərlər lenti: oxlar + siçan ilə sürüşdürmə ---------- */
+  var newsRail = document.getElementById("newsRail");
+  var newsRailPrev = document.getElementById("newsRailPrev");
+  var newsRailNext = document.getElementById("newsRailNext");
+
+  if (newsRail) {
+    function railStep() {
+      var card = newsRail.querySelector(".news-card");
+      return card ? card.getBoundingClientRect().width + 20 : 380;
+    }
+
+    function updateRailBtns() {
+      if (!newsRailPrev || !newsRailNext) return;
+      var scrollable = newsRail.scrollWidth - newsRail.clientWidth > 4;
+      newsRailPrev.hidden = !scrollable;
+      newsRailNext.hidden = !scrollable;
+      if (!scrollable) return;
+      newsRailPrev.disabled = newsRail.scrollLeft <= 2;
+      newsRailNext.disabled = newsRail.scrollLeft >= newsRail.scrollWidth - newsRail.clientWidth - 2;
+    }
+
+    if (newsRailPrev) {
+      newsRailPrev.addEventListener("click", function () {
+        newsRail.scrollBy({ left: -railStep(), behavior: "smooth" });
+      });
+    }
+    if (newsRailNext) {
+      newsRailNext.addEventListener("click", function () {
+        newsRail.scrollBy({ left: railStep(), behavior: "smooth" });
+      });
+    }
+    newsRail.addEventListener("scroll", updateRailBtns, { passive: true });
+    newsRail.addEventListener("load", updateRailBtns, true); // şəkil yüklənəndə en yenilənir
+    window.addEventListener("resize", updateRailBtns);
+    window.addEventListener("load", updateRailBtns);
+    updateRailBtns();
+
+    // Siçan ilə sürüşdürmə — kart klikini qorumaq üçün hərəkət eşiklənir
+    var railDrag = false;
+    var railMoved = false;
+    var railStartX = 0;
+    var railStartScroll = 0;
+    newsRail.addEventListener("pointerdown", function (event) {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      railDrag = true;
+      railMoved = false;
+      railStartX = event.clientX;
+      railStartScroll = newsRail.scrollLeft;
+      newsRail.classList.add("dragging");
+      newsRail.style.scrollSnapType = "none"; // çəkmə zamanı snap mane olmasın
+    });
+    window.addEventListener("pointermove", function (event) {
+      if (!railDrag) return;
+      var dx = event.clientX - railStartX;
+      if (Math.abs(dx) > 5) railMoved = true;
+      newsRail.scrollLeft = railStartScroll - dx;
+    });
+    function endRailDrag() {
+      if (!railDrag) return;
+      railDrag = false;
+      newsRail.classList.remove("dragging");
+      newsRail.style.scrollSnapType = ""; // snap bərpa olunur — ən yaxın kart hizalanır
+    }
+    window.addEventListener("pointerup", function () {
+      endRailDrag();
+      // click gəlmədisə (hədəf dəyişibsa) bayraq qalmasın — növbəti adi klik işləsin
+      setTimeout(function () { railMoved = false; }, 0);
+    });
+    window.addEventListener("pointercancel", endRailDrag);
+    newsRail.addEventListener("dragstart", function (event) {
+      event.preventDefault(); // şəkil sürükləməsini dayandır
+    });
+    newsRail.addEventListener("click", function (event) {
+      if (railMoved) { // sürükdən sonra kart açılmasın
+        event.stopPropagation();
+        event.preventDefault();
+        railMoved = false;
+      }
+    }, true);
+  }
+
   /* ---------- Sınaq müraciət forması → WhatsApp ---------- */
   var formToggle = document.getElementById("examFormToggle");
   var examForm = document.getElementById("examForm");
