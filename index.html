@@ -193,9 +193,22 @@
 
         <div class="result-block" data-reveal>
           <h3 class="result-title">Olimpiada nəticələrimiz</h3>
-          <div class="placeholder-card">
-            <p class="placeholder-text">Nəticələr tezliklə əlavə olunacaq.</p>
+          <div class="gallery" id="olimpiadaGallery">
+            <button class="gallery-arrow gallery-arrow-prev" id="olimpiadaPrev" type="button" aria-label="Əvvəlki şəkil">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="gallery-track" id="olimpiadaTrack" tabindex="0" aria-label="Olimpiada nəticələri qalereyası">
+              <figure class="gallery-item"><img src="https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/Akif%E2%80%99s%20Bronze%20Medal%20Achievement.png" alt="Akif’s Bronze Medal Achievement" width="600" height="800" loading="lazy" decoding="async"></figure>
+              <figure class="gallery-item"><img src="https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/Samira%20C%C9%99f%C9%99rovan%C4%B1n%20G%C3%BCm%C3%BC%C5%9F%20Medal%C4%B1.png" alt="Samira Cəfərovanın Gümüş Medalı" width="600" height="800" loading="lazy" decoding="async"></figure>
+              <figure class="gallery-item"><img src="https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/S%C9%99id%20%C6%8Fliyev%20Silver%20Medal%20Award%20Poster.png" alt="Səid Əliyev Silver Medal Award Poster" width="600" height="800" loading="lazy" decoding="async"></figure>
+              <figure class="gallery-item"><img src="https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/olimp.jpg" alt="Olimpiada nəticəsi — olimp.jpg" width="600" height="800" loading="lazy" decoding="async"></figure>
+              <figure class="gallery-item"><img src="https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/olimpi.jpg" alt="Olimpiada nəticəsi — olimpi.jpg" width="600" height="800" loading="lazy" decoding="async"></figure>
+            </div>
+            <button class="gallery-arrow gallery-arrow-next" id="olimpiadaNext" type="button" aria-label="Növbəti şəkil">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
+          <div class="gallery-progress" aria-hidden="true"><span class="gallery-progress-bar" id="olimpiadaProgressBar"></span></div>
         </div>
 
         <div class="result-block" data-reveal>
@@ -415,7 +428,7 @@
   </div>
 
   <script src="vendor/gsap.min.js"></script>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
   <script src="book.js?v=1"></script>
   <noscript>
     <style>

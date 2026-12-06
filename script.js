@@ -156,31 +156,27 @@
     });
   }
 
-  /* ---------- Qalereya: oxlar, sürükləmə, tərəqqi ---------- */
-  var track = document.getElementById("galleryTrack");
-  var prevBtn = document.getElementById("galleryPrev");
-  var nextBtn = document.getElementById("galleryNext");
-  var progressBar = document.getElementById("galleryProgressBar");
-  var galleryItems = track ? Array.prototype.slice.call(track.querySelectorAll(".gallery-item")) : [];
+  /* ---------- Qalereya (hər iki nəticə bloku): oxlar, sürükləmə, tərəqqi ---------- */
+  function initGalleryTrack(track, prevBtn, nextBtn, progressBar) {
+    if (!track) return [];
+    var galleryItems = Array.prototype.slice.call(track.querySelectorAll(".gallery-item"));
 
-  function stepSize() {
-    if (!track || !galleryItems.length) return 0;
-    var gap = 20;
-    return galleryItems[0].getBoundingClientRect().width + gap;
-  }
-
-  function updateGalleryUI() {
-    if (!track) return;
-    var maxScroll = track.scrollWidth - track.clientWidth;
-    if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
-    if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 4;
-    if (progressBar) {
-      var ratio = maxScroll > 0 ? track.scrollLeft / maxScroll : 0;
-      progressBar.style.width = String(Math.round(8 + ratio * 92)) + "%";
+    function stepSize() {
+      if (!galleryItems.length) return 0;
+      var gap = 20;
+      return galleryItems[0].getBoundingClientRect().width + gap;
     }
-  }
 
-  if (track) {
+    function updateGalleryUI() {
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
+      if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 4;
+      if (progressBar) {
+        var ratio = maxScroll > 0 ? track.scrollLeft / maxScroll : 0;
+        progressBar.style.width = String(Math.round(8 + ratio * 92)) + "%";
+      }
+    }
+
     if (prevBtn) {
       prevBtn.addEventListener("click", function () {
         track.scrollBy({ left: -stepSize(), behavior: prefersReducedMotion ? "auto" : "smooth" });
@@ -250,7 +246,22 @@
         track.scrollBy({ left: -stepSize(), behavior: prefersReducedMotion ? "auto" : "smooth" });
       }
     });
+
+    return galleryItems;
   }
+
+  var qebulItems = initGalleryTrack(
+    document.getElementById("galleryTrack"),
+    document.getElementById("galleryPrev"),
+    document.getElementById("galleryNext"),
+    document.getElementById("galleryProgressBar")
+  );
+  var olimpiadaItems = initGalleryTrack(
+    document.getElementById("olimpiadaTrack"),
+    document.getElementById("olimpiadaPrev"),
+    document.getElementById("olimpiadaNext"),
+    document.getElementById("olimpiadaProgressBar")
+  );
 
   /* ---------- Lightbox ---------- */
   var lightbox = document.getElementById("lightbox");
@@ -261,9 +272,10 @@
   var lightboxNext = document.getElementById("lightboxNext");
   var currentIndex = 0;
   var lastFocused = null;
+  var activeItems = []; // hazırda lightbox-a daxil olan qalereya (qəbul və ya olimpiada)
 
   function galleryImageData(index) {
-    var item = galleryItems[index];
+    var item = activeItems[index];
     if (!item) return null;
     var img = item.querySelector("img");
     if (!img) return null;
@@ -271,7 +283,7 @@
   }
 
   function showLightboxImage(index) {
-    var total = galleryItems.length;
+    var total = activeItems.length;
     if (!total) return;
     currentIndex = (index + total) % total;
     var data = galleryImageData(currentIndex);
@@ -283,8 +295,9 @@
     }
   }
 
-  function openLightbox(index) {
+  function openLightbox(items, index) {
     if (!lightbox) return;
+    activeItems = items || [];
     lastFocused = document.activeElement;
     showLightboxImage(index);
     lightbox.hidden = false;
@@ -301,21 +314,23 @@
     }
   }
 
-  if (lightbox && galleryItems.length) {
-    galleryItems.forEach(function (item, index) {
-      var img = item.querySelector("img");
-      if (!img) return;
-      item.setAttribute("tabindex", "0");
-      item.setAttribute("role", "button");
-      item.setAttribute("aria-label", img.alt + " — böyütmək üçün klikləyin");
-      item.addEventListener("click", function () {
-        openLightbox(index);
-      });
-      item.addEventListener("keydown", function (event) {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openLightbox(index);
-        }
+  if (lightbox) {
+    [qebulItems, olimpiadaItems].forEach(function (items) {
+      items.forEach(function (item, index) {
+        var img = item.querySelector("img");
+        if (!img) return;
+        item.setAttribute("tabindex", "0");
+        item.setAttribute("role", "button");
+        item.setAttribute("aria-label", img.alt + " — böyütmək üçün klikləyin");
+        item.addEventListener("click", function () {
+          openLightbox(items, index);
+        });
+        item.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openLightbox(items, index);
+          }
+        });
       });
     });
 
