@@ -385,6 +385,83 @@
     });
   }
 
+  /* ---------- Xəbər pəncərəsi (Son xəbərlər: bir xəbər —4 şəkil + tam mətn) ---------- */
+  var newsCard = document.getElementById("newsCard");
+  var newsModal = document.getElementById("newsModal");
+  var newsModalImg = document.getElementById("newsModalImg");
+  var newsModalCounter = document.getElementById("newsModalCounter");
+  var newsModalClose = document.getElementById("newsModalClose");
+  var newsModalPrev = document.getElementById("newsModalPrev");
+  var newsModalNext = document.getElementById("newsModalNext");
+  var newsImages = [];
+  var newsIndex = 0;
+  var newsLastFocused = null;
+
+  function showNewsImage(index) {
+    var total = newsImages.length;
+    if (!total) return;
+    newsIndex = (index + total) % total;
+    newsModalImg.src = newsImages[newsIndex];
+    if (newsModalCounter) {
+      newsModalCounter.textContent = String(newsIndex + 1) + " / " + String(total);
+    }
+  }
+
+  function openNews() {
+    if (!newsModal || !newsCard) return;
+    var raw = newsCard.getAttribute("data-images");
+    try {
+      newsImages = raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      newsImages = [];
+    }
+    if (!newsImages.length) return;
+    newsLastFocused = document.activeElement;
+    showNewsImage(0);
+    newsModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (newsModalClose) newsModalClose.focus();
+  }
+
+  function closeNews() {
+    if (!newsModal || newsModal.hidden) return;
+    newsModal.hidden = true;
+    document.body.style.overflow = "";
+    if (newsLastFocused && typeof newsLastFocused.focus === "function") {
+      newsLastFocused.focus();
+    }
+  }
+
+  if (newsCard && newsModal) {
+    newsCard.addEventListener("click", openNews);
+    newsCard.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openNews();
+      }
+    });
+    if (newsModalClose) newsModalClose.addEventListener("click", closeNews);
+    if (newsModalPrev) {
+      newsModalPrev.addEventListener("click", function () {
+        showNewsImage(newsIndex - 1);
+      });
+    }
+    if (newsModalNext) {
+      newsModalNext.addEventListener("click", function () {
+        showNewsImage(newsIndex + 1);
+      });
+    }
+    newsModal.addEventListener("click", function (event) {
+      if (event.target === newsModal) closeNews(); // yalnız fona klik bağlayır
+    });
+    document.addEventListener("keydown", function (event) {
+      if (newsModal.hidden) return;
+      if (event.key === "Escape") closeNews();
+      else if (event.key === "ArrowLeft") showNewsImage(newsIndex - 1);
+      else if (event.key === "ArrowRight") showNewsImage(newsIndex + 1);
+    });
+  }
+
   /* ---------- Sınaq müraciət forması → WhatsApp ---------- */
   var formToggle = document.getElementById("examFormToggle");
   var examForm = document.getElementById("examForm");

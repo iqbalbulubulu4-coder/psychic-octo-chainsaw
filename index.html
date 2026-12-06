@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#main">Əsas məzmuna keç</a>
@@ -305,6 +305,12 @@
           <p class="eyebrow">Xəbərlər</p>
           <h2 class="section-title">Son xəbərlər</h2>
         </div>
+        <article class="news-card" id="newsCard" role="button" tabindex="0"
+          aria-label="Şagird və müəllimlər üçün beynəlxalq oftalmoloji müayinələr təşkil olunub — ətraflı oxumaq üçün klikləyin"
+          data-images='["https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/bat.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/batt.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/baatt.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/batman.jpg"]' data-reveal>
+          <img class="news-card-img" src="https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/bat.jpg" alt="" width="600" height="800" loading="lazy" decoding="async">
+          <h3 class="news-card-title">Şagird və müəllimlər üçün beynəlxalq oftalmoloji müayinələr təşkil olunub</h3>
+        </article>
         <div class="placeholder-card placeholder-card-lg" data-reveal>
           <p class="placeholder-big">Tezliklə</p>
         </div>
@@ -438,8 +444,35 @@
     <p class="lightbox-counter" id="lightboxCounter" aria-live="polite"></p>
   </div>
 
+  <!-- XƏBƏR PƏNCƏRƏSİ (Son xəbərlər — bir xəbər,4 şəkil + tam mətn) -->
+  <div class="news-modal" id="newsModal" hidden role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+    <div class="news-modal-panel">
+      <button class="news-modal-close" id="newsModalClose" type="button" aria-label="Xəbər pəncərəsini bağla">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="news-modal-media">
+        <img class="news-modal-img" id="newsModalImg" src="" alt="">
+        <button class="news-modal-nav news-modal-prev" id="newsModalPrev" type="button" aria-label="Əvvəlki şəkil">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="news-modal-nav news-modal-next" id="newsModalNext" type="button" aria-label="Növbəti şəkil">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <span class="news-modal-counter" id="newsModalCounter" aria-live="polite"></span>
+      </div>
+      <div class="news-modal-content">
+        <h3 class="news-modal-title" id="newsModalTitle">Şagird və müəllimlər üçün beynəlxalq oftalmoloji müayinələr təşkil olunub</h3>
+        <div class="news-modal-text">
+          <p>🏫 Azərbaycanın Milli Qəhrəmanı Mübariz İbrahimov adına Biləsuvar Bağça-Məktəb-Lisey Kompleksində “Miyopi Academy” və “Batıgöz” Göz Sağlamlığı Mərkəzinin iştirakı ilə Üsküdar və Ege Universitetinin professorları tərəfindən şagird və müəllim heyəti üçün oftalmoloji müayinələr təşkil olunub.</p>
+          <p>“II Beynəlxalq Göz Sağlamlığı Təlimi və Müayinə Tədbiri” çərçivəsində həyata keçirilən müayinələrin əsas məqsədi göz sağlamlığının qorunması, görmə problemlərinin erkən aşkarlanması və profilaktik tədbirlərin əhəmiyyəti barədə maarifləndirmənin artırılması olub.</p>
+          <p>Beynəlxalq mütəxəssislərin iştirakı ilə reallaşan təşəbbüs şagird və müəllimlərin sağlamlığına göstərilən diqqətin, eləcə də təhsil və səhiyyə sahələri arasında elmi-praktik əlaqələrin əhəmiyyətini bir daha nümayiş etdirib.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="vendor/gsap.min.js"></script>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
   <script src="book.js?v=1"></script>
   <noscript>
     <style>
