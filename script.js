@@ -262,6 +262,12 @@
     document.getElementById("olimpiadaNext"),
     document.getElementById("olimpiadaProgressBar")
   );
+  var alimlerItems = initGalleryTrack(
+    document.getElementById("alimlerTrack"),
+    document.getElementById("alimlerPrev"),
+    document.getElementById("alimlerNext"),
+    document.getElementById("alimlerProgressBar")
+  );
 
   /* ---------- Lightbox ---------- */
   var lightbox = document.getElementById("lightbox");
@@ -272,21 +278,38 @@
   var lightboxNext = document.getElementById("lightboxNext");
   var currentIndex = 0;
   var lastFocused = null;
-  var activeItems = []; // hazırda lightbox-a daxil olan qalereya (qəbul və ya olimpiada)
+  var activeEntries = []; // hazırda lightbox-da olan şəkil siyahısı {src, alt} (tək və ya qrup)
 
-  function galleryImageData(index) {
-    var item = activeItems[index];
-    if (!item) return null;
+  // Adi qalereya: hər kartda1 şəkil → düz siyahı
+  function entriesFromItems(items) {
+    return items
+      .map(function (item) {
+        var img = item.querySelector("img");
+        return img ? { src: img.src, alt: img.alt } : null;
+      })
+      .filter(Boolean);
+  }
+
+  // Qrup kartı: data-images JSON ([url, ...]) → qrupun bütün şəkilləri ardıcıllıqla
+  function entriesFromGroup(item) {
     var img = item.querySelector("img");
-    if (!img) return null;
-    return { src: img.src, alt: img.alt };
+    var raw = item.getAttribute("data-images");
+    if (raw) {
+      try {
+        var urls = JSON.parse(raw);
+        if (urls && urls.length) {
+          return urls.map(function (u) { return { src: u, alt: img ? img.alt : "" }; });
+        }
+      } catch (e) { /* JSON pozulubsa thumbnail-ə qayıt */ }
+    }
+    return img ? [{ src: img.src, alt: img.alt }] : [];
   }
 
   function showLightboxImage(index) {
-    var total = activeItems.length;
+    var total = activeEntries.length;
     if (!total) return;
     currentIndex = (index + total) % total;
-    var data = galleryImageData(currentIndex);
+    var data = activeEntries[currentIndex];
     if (!data) return;
     lightboxImg.src = data.src;
     lightboxImg.alt = data.alt;
@@ -295,9 +318,9 @@
     }
   }
 
-  function openLightbox(items, index) {
+  function openLightbox(entries, index) {
     if (!lightbox) return;
-    activeItems = items || [];
+    activeEntries = entries || [];
     lastFocused = document.activeElement;
     showLightboxImage(index);
     lightbox.hidden = false;
@@ -315,20 +338,26 @@
   }
 
   if (lightbox) {
-    [qebulItems, olimpiadaItems].forEach(function (items) {
-      items.forEach(function (item, index) {
+    var lightboxSets = [
+      { items: qebulItems, grouped: false },
+      { items: olimpiadaItems, grouped: false },
+      { items: alimlerItems, grouped: true } // hər kart = 1 şəkil qrupu (data-images)
+    ];
+    lightboxSets.forEach(function (set) {
+      set.items.forEach(function (item, index) {
         var img = item.querySelector("img");
         if (!img) return;
         item.setAttribute("tabindex", "0");
         item.setAttribute("role", "button");
-        item.setAttribute("aria-label", img.alt + " — böyütmək üçün klikləyin");
-        item.addEventListener("click", function () {
-          openLightbox(items, index);
-        });
+        item.setAttribute("aria-label", (img.alt ? img.alt + " — " : "") + "böyütmək üçün klikləyin");
+        var open = function () {
+          openLightbox(set.grouped ? entriesFromGroup(item) : entriesFromItems(set.items), set.grouped ? 0 : index);
+        };
+        item.addEventListener("click", open);
         item.addEventListener("keydown", function (event) {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
-            openLightbox(items, index);
+            open();
           }
         });
       });

@@ -213,9 +213,20 @@
 
         <div class="result-block" data-reveal>
           <h3 class="result-title">Sabahın Alimləri yarışının nəticələri</h3>
-          <div class="placeholder-card">
-            <p class="placeholder-text">Nəticələr tezliklə əlavə olunacaq.</p>
+          <div class="gallery" id="alimlerGallery">
+            <button class="gallery-arrow gallery-arrow-prev" id="alimlerPrev" type="button" aria-label="Əvvəlki şəkil">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="gallery-track" id="alimlerTrack" tabindex="0" aria-label="Sabahın Alimləri nəticələri qalereyası">
+              <figure class="gallery-item" data-images='["https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/sedaqet.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/sedos.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/sedosss.jpg"]'><img src="https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/sedaqet.jpg" alt="" width="600" height="800" loading="lazy" decoding="async"></figure>
+              <figure class="gallery-item" data-images='["https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/camal.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/camal1.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/camal2.jpg"]'><img src="https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/camal.jpg" alt="" width="600" height="800" loading="lazy" decoding="async"></figure>
+              <figure class="gallery-item" data-images='["https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/testesterone.jpg","https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/cavidd.jpg"]'><img src="https://pub-2f6528773a094d4395fc3660b0ba4486.r2.dev/testesterone.jpg" alt="" width="600" height="800" loading="lazy" decoding="async"></figure>
+            </div>
+            <button class="gallery-arrow gallery-arrow-next" id="alimlerNext" type="button" aria-label="Növbəti şəkil">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
+          <div class="gallery-progress" aria-hidden="true"><span class="gallery-progress-bar" id="alimlerProgressBar"></span></div>
         </div>
       </div>
     </section>
@@ -428,7 +439,7 @@
   </div>
 
   <script src="vendor/gsap.min.js"></script>
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
   <script src="book.js?v=1"></script>
   <noscript>
     <style>
