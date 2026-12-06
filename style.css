@@ -798,42 +798,25 @@ input,
   transition: width 0.2s var(--ease);
 }
 
-.placeholder-card {
-  border: 1.5px dashed #cfc4a8;
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.55);
-  padding: 44px 28px;
-  text-align: center;
-}
-
-.placeholder-text {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.placeholder-card-lg {
-  padding: clamp(56px, 8vw, 88px) 28px;
-}
-
-.placeholder-big {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(30px, 5vw, 44px);
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
 /* ---------- Son xəbərlər: xəbər kartı + xəbər pəncərəsi ---------- */
+
+/* Xəbər siyahısı — kartlar yan-yana sətirlərdə yerləşir;
+   sətir dolunca (və ya en çatmayanda) kartlar növbəti sətrə keçir.
+   Hər sətirdəki kartlar bərabər enli, bərabər boşluqla (gap20) */
+.news-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
 
 /* Kompakt xəbər kartı — qalereya kartları ilə eyni çərçivə üslubu
    (18px radius,1px haşiyə, kölgə) + şəkil təbii nisbətində, başlıq altında */
 .news-card {
   display: block;
   width: 100%;
-  max-width: 400px;
-  margin: 0 0 clamp(28px, 4vw, 44px);
+  flex: 1 1 340px;
+  min-width: 0;
+  margin: 0;
   padding: 0;
   text-align: left;
   background: var(--surface);
