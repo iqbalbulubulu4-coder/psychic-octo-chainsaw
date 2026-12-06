@@ -711,21 +711,25 @@ input,
   box-shadow: var(--shadow-md);
 }
 
+/* Kompakt kart dizaynı (üç nəticə bölməsi üçün vahid standart):
+   height:auto HTML height="800" atributunu ləğv edir (əsl səbəb: atribut
+   height-i800px-də sabitləyirdi, aspect-ratio isə yalnız auto-durumda
+   işləyirdi → kart800px qalırdı, şəklər yuxarı-aşağı letterbox yaradırdı).
+   Şəkil təbii nisbətində kartın enini tam əhatə edir, yuxarı/aşağı boşluq
+   qalmır, kəsilmə/dartılma yoxdur (object-fit: contain); kartlar flex
+   stretch ilə eyni hündürlükdə olur. Yalnız vizual ölçü/yerləşmə —
+   şəkillər, sıra, qruplaşma, carousel/lightbox/oxlar dəyişməz. */
 .gallery-item img {
+  display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  height: auto;
   object-fit: contain;
   background: #f7f3ea;
   transition: transform 0.4s var(--ease);
 }
 
-/* Sabahın Alimləri qrup kartları — kompakt, şəkilə fokuslanan görünüş.
-   height:auto HTML height="800" atributunu ləğv edir (əsl səbəb: atribut
-   height-i sabitləyirdi, aspect-ratio isə yalnız auto-durumda işləyirdi →
-   kart800px qalırdı). aspect-ratio:auto ümumi 3/4 qaydasını ləğv edir:
-   şəkil təbii nisbətində kartın enini tam əhatə edir, yuxarı/aşağı boşluq
-   qalmır; kartlar flex stretch ilə eyni hündürlükdə olur.
-   Yalnız ölçülərə təsir edir — qruplaşdırma, lightbox, oxlar dəyişməz. */
+/* Sabahın Alimləri qrup kartları — əvvəlki kompakt qayda qorunur
+   (baza qayda ilə eyni hesablanan nəticə; deyəşikliyə toxunulmur) */
 #alimlerGallery .gallery-item img {
   display: block;
   height: auto;
