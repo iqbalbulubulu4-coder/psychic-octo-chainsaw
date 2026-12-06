@@ -719,6 +719,20 @@ input,
   transition: transform 0.4s var(--ease);
 }
 
+/* Sabahın Alimləri qrup kartları — kompakt, şəkilə fokuslanan görünüş.
+   height:auto HTML height="800" atributunu ləğv edir (əsl səbəb: atribut
+   height-i sabitləyirdi, aspect-ratio isə yalnız auto-durumda işləyirdi →
+   kart800px qalırdı). aspect-ratio:auto ümumi 3/4 qaydasını ləğv edir:
+   şəkil təbii nisbətində kartın enini tam əhatə edir, yuxarı/aşağı boşluq
+   qalmır; kartlar flex stretch ilə eyni hündürlükdə olur.
+   Yalnız ölçülərə təsir edir — qruplaşdırma, lightbox, oxlar dəyişməz. */
+#alimlerGallery .gallery-item img {
+  display: block;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
 .gallery-item:hover img {
   transform: scale(1.03);
 }
