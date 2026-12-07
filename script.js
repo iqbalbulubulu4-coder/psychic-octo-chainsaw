@@ -77,8 +77,7 @@
           if (entry.isIntersecting) visibleSections.add(entry.target.id);
           else visibleSections.delete(entry.target.id);
         });
-        /* Sənəd ardıcıllığına görə ən son görünən bölmə aktiv olsun
-           (journey bölməsində daxili #tedbirler lövhəsi doğru keçidi verir) */
+        /* Sənəd ardıcıllığına görə ən son görünən bölmə aktiv olsun */
         var activeId = null;
         sectionIds.forEach(function (id) {
           if (visibleSections.has(id)) activeId = id;
